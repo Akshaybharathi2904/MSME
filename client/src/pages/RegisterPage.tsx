@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, Eye, EyeOff, ArrowRight, CheckCircle } from 'lucide-react';
+import { Shield, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-
-const steps = ['Register → ', 'Business Profile → ', 'Get Compliance Rules → ', 'Track & Manage'];
 
 export const RegisterPage = () => {
   const { register } = useAuth();
@@ -29,7 +27,7 @@ export const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-gray-50 dark:bg-[#0a0a14]">
+    <div className="min-h-screen flex" style={{ backgroundColor: 'var(--bg)' }}>
       {/* Left panel */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-violet-600 via-indigo-700 to-indigo-800 relative overflow-hidden flex-col justify-between p-12">
         <div className="absolute inset-0 overflow-hidden">
@@ -85,8 +83,8 @@ export const RegisterPage = () => {
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100">Create your account</h2>
-            <p className="text-gray-500 dark:text-slate-400 mt-1 text-sm">Get started with ComplianceHub for free</p>
+            <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>Create your account</h2>
+            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>Get started with ComplianceHub for free</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -163,15 +161,12 @@ export const RegisterPage = () => {
             </button>
           </form>
 
-          <p className="text-center text-xs text-gray-400 dark:text-slate-500 mt-4">
+          <p className="text-center text-xs mt-4" style={{ color: 'var(--text-tertiary)' }}>
             By creating an account, you agree to our Terms of Service and Privacy Policy.
           </p>
-
-          <p className="text-center text-sm text-gray-500 dark:text-slate-400 mt-4">
+          <p className="text-center text-sm mt-4" style={{ color: 'var(--text-secondary)' }}>
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
-              Sign in
-            </Link>
+            <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--primary-text)' }}>Sign in</Link>
           </p>
         </div>
       </div>

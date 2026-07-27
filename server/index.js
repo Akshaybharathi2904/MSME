@@ -51,6 +51,8 @@ app.use('/api/regulatory', require('./routes/regulatory'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/ai', require('./routes/ai'));
+app.use('/api/document-ai', require('./routes/documentAI'));
+app.use('/api/journey', require('./routes/journey'));
 
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
 

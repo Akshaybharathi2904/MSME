@@ -31,7 +31,12 @@ exports.markAsRead = async (req, res, next) => {
 
 exports.markOneAsRead = async (req, res, next) => {
   try {
-    await Notification.findByIdAndUpdate(req.params.id, { isRead: true });
+    const notification = await Notification.findOneAndUpdate(
+      { _id: req.params.id, $or: [{ user: req.user._id }, { isGlobal: true }] },
+      { isRead: true },
+      { new: true }
+    );
+    if (!notification) return res.status(404).json({ success: false, message: 'Notification not found' });
     res.json({ success: true });
   } catch (error) {
     next(error);

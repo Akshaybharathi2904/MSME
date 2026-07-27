@@ -21,6 +21,9 @@ const documentSchema = new mongoose.Schema({
   notes: { type: String },
   isExpired: { type: Boolean, default: false },
   compliance: { type: mongoose.Schema.Types.ObjectId, ref: 'UserCompliance' },
+  verificationStatus: { type: String, enum: ['pending', 'verified', 'rejected'], default: 'pending' },
+  aiExtracted: { type: Boolean, default: false },
+  renewalDate: { type: Date },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Document', documentSchema);

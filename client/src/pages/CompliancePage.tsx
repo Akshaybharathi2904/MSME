@@ -1,14 +1,14 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   Plus, Search, Edit2, Trash2, Eye, CheckCircle, Clock,
-  AlertTriangle, Filter, X, Calendar, Tag, ChevronDown
+  AlertTriangle, X, Calendar, Tag
 } from 'lucide-react';
 import { complianceService } from '../services';
 import type { Compliance } from '../types';
 import { Button } from '../components/ui/Button';
 import { Input, Select } from '../components/ui/Input';
 import { Modal } from '../components/ui/Modal';
-import { Badge, statusBadge, priorityBadge } from '../components/ui/Badge';
+import { statusBadge, priorityBadge } from '../components/ui/Badge';
 import { Pagination } from '../components/ui/Pagination';
 import { format, differenceInDays } from 'date-fns';
 import toast from 'react-hot-toast';
@@ -202,13 +202,7 @@ export const CompliancePage = () => {
   const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm(p => ({ ...p, [field]: e.target.value }));
 
-  const statusCounts = {
-    '': total,
-    pending: compliances.filter(c => c.status === 'pending').length,
-    in_progress: compliances.filter(c => c.status === 'in_progress').length,
-    completed: compliances.filter(c => c.status === 'completed').length,
-    overdue: compliances.filter(c => c.status === 'overdue').length,
-  };
+
 
   return (
     <div className="space-y-5 max-w-7xl">

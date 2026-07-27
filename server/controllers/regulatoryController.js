@@ -41,7 +41,7 @@ exports.createUpdate = async (req, res, next) => {
 
 exports.updateUpdate = async (req, res, next) => {
   try {
-    const update = await RegulatoryUpdate.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const update = await RegulatoryUpdate.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!update) return res.status(404).json({ success: false, message: 'Not found' });
     res.json({ success: true, update });
   } catch (error) {

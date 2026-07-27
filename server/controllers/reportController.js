@@ -1,11 +1,15 @@
 const UserCompliance = require('../models/UserCompliance');
 const Document = require('../models/Document');
 const BusinessProfile = require('../models/BusinessProfile');
+const { autoMarkOverdue } = require('../utils/complianceHelper');
 
 exports.generateReport = async (req, res, next) => {
   try {
     const { type } = req.params;
     const userId = req.user._id;
+
+    await autoMarkOverdue(userId);
+
     const profile = await BusinessProfile.findOne({ user: userId });
 
     let data = {};

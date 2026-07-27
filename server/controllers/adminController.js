@@ -45,7 +45,7 @@ exports.getUsers = async (req, res, next) => {
 
 exports.updateUser = async (req, res, next) => {
   try {
-    const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!user) return res.status(404).json({ success: false, message: 'User not found' });
     res.json({ success: true, user });
   } catch (error) {
@@ -82,7 +82,8 @@ exports.createComplianceRule = async (req, res, next) => {
 
 exports.updateComplianceRule = async (req, res, next) => {
   try {
-    const rule = await ComplianceRule.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const rule = await ComplianceRule.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    if (!rule) return res.status(404).json({ success: false, message: 'Rule not found' });
     res.json({ success: true, rule });
   } catch (error) {
     next(error);

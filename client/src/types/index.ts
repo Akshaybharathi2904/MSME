@@ -80,9 +80,13 @@ export interface Document {
   uploadDate: string;
   expiryDate?: string;
   issueDate?: string;
+  renewalDate?: string;
   issuingAuthority?: string;
   documentNumber?: string;
   notes?: string;
+  compliance?: string;
+  verificationStatus?: 'pending' | 'verified' | 'rejected';
+  aiExtracted?: boolean;
   createdAt: string;
 }
 

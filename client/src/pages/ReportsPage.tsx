@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import {
   BarChart3, Download, FileText, AlertTriangle, Clock,
-  CheckSquare, Printer, Mail, Eye, ArrowRight
+  CheckSquare
 } from 'lucide-react';
 import { reportService } from '../services';
-import { Button } from '../components/ui/Button';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import jsPDF from 'jspdf';
@@ -227,14 +226,14 @@ export const ReportsPage = () => {
       </div>
 
       {/* Info card */}
-      <div className="card p-5 bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 border-indigo-100 dark:border-indigo-500/20">
+      <div className="card p-5" style={{ background: 'linear-gradient(135deg, var(--primary-subtle), rgba(139,92,246,0.08))', borderColor: 'rgba(99,102,241,0.2)' }}>
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 bg-indigo-100 dark:bg-indigo-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-            <BarChart3 size={17} className="text-indigo-600 dark:text-indigo-400" />
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--primary-subtle)' }}>
+            <BarChart3 size={17} style={{ color: 'var(--primary-text)' }} />
           </div>
           <div>
-            <p className="text-sm font-bold text-indigo-900 dark:text-indigo-300">About Reports</p>
-            <p className="text-xs text-indigo-700 dark:text-indigo-400 mt-1 leading-relaxed">
+            <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>About Reports</p>
+            <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               Reports are generated in real-time from your current compliance data. All reports include your business profile information, are professionally formatted, and ready for audits or regulatory submissions.
             </p>
           </div>

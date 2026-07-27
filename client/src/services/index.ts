@@ -67,5 +67,20 @@ export const reportService = {
 };
 
 export const aiService = {
-  chat: (message: string) => api.post('/ai/chat', { message }),
+  chat: (message: string, language = 'en') => api.post('/ai/chat', { message, language }),
+};
+
+export const documentAIService = {
+  analyze: (formData: FormData) =>
+    api.post('/document-ai/analyze', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  confirm: (data: { documentId?: string; complianceId?: string }) =>
+    api.post('/document-ai/confirm', data),
+};
+
+export const journeyService = {
+  getJourney: () => api.get('/journey'),
+};
+
+export const documentVerifyService = {
+  verify: (id: string) => api.put(`/documents/${id}/verify`),
 };

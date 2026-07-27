@@ -1,4 +1,6 @@
 const Document = require('../models/Document');
+const UserCompliance = require('../models/UserCompliance');
+const Notification = require('../models/Notification');
 const cloudinary = require('../config/cloudinary');
 
 exports.getDocuments = async (req, res, next) => {
@@ -33,12 +35,32 @@ exports.uploadDocument = async (req, res, next) => {
       fileName: req.file.originalname,
       fileSize: req.file.size,
       mimeType: req.file.mimetype,
-      expiryDate: req.body.expiryDate,
-      issueDate: req.body.issueDate,
+      expiryDate: req.body.expiryDate || undefined,
+      issueDate: req.body.issueDate || undefined,
+      renewalDate: req.body.renewalDate || undefined,
       issuingAuthority: req.body.issuingAuthority,
       documentNumber: req.body.documentNumber,
       notes: req.body.notes,
-      compliance: req.body.compliance,
+      compliance: req.body.compliance || undefined,
+      aiExtracted: req.body.aiExtracted === 'true',
+    });
+
+    // Link compliance → in_progress
+    if (req.body.compliance) {
+      await UserCompliance.findOneAndUpdate(
+        { _id: req.body.compliance, user: req.user._id },
+        { status: 'in_progress' }
+      );
+    }
+
+    // Notification
+    await Notification.create({
+      user: req.user._id,
+      title: 'Document Uploaded',
+      message: `"${doc.title}" uploaded successfully. Verify details to mark compliance complete.`,
+      type: 'system',
+      relatedDocument: doc._id,
+      actionUrl: '/documents',
     });
 
     res.status(201).json({ success: true, document: doc });
@@ -53,7 +75,11 @@ exports.deleteDocument = async (req, res, next) => {
     if (!doc) return res.status(404).json({ success: false, message: 'Not found' });
 
     if (doc.filePublicId) {
-      await cloudinary.uploader.destroy(doc.filePublicId, { resource_type: 'raw' });
+      let resource_type = 'raw';
+      if (doc.mimeType && (doc.mimeType.startsWith('image/') || doc.mimeType === 'application/pdf')) {
+        resource_type = 'image';
+      }
+      await cloudinary.uploader.destroy(doc.filePublicId, { resource_type });
     }
     await doc.deleteOne();
     res.json({ success: true, message: 'Document deleted' });
@@ -84,6 +110,38 @@ exports.getExpiringDocuments = async (req, res, next) => {
       expiryDate: { $lte: thirtyDays, $gte: new Date() },
     }).sort({ expiryDate: 1 });
     res.json({ success: true, documents });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.verifyDocument = async (req, res, next) => {
+  try {
+    const doc = await Document.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id },
+      { verificationStatus: 'verified' },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ success: false, message: 'Not found' });
+
+    // Mark linked compliance as completed
+    if (doc.compliance) {
+      await UserCompliance.findOneAndUpdate(
+        { _id: doc.compliance, user: req.user._id },
+        { status: 'completed', completedDate: new Date() }
+      );
+    }
+
+    await Notification.create({
+      user: req.user._id,
+      title: 'Document Verified',
+      message: `"${doc.title}" has been verified and compliance marked as completed.`,
+      type: 'system',
+      relatedDocument: doc._id,
+      actionUrl: '/compliance',
+    });
+
+    res.json({ success: true, document: doc });
   } catch (error) {
     next(error);
   }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { BookOpen, ExternalLink, Search, Calendar, Tag } from 'lucide-react';
+import { BookOpen, ExternalLink, Calendar, Tag } from 'lucide-react';
 import { regulatoryService } from '../services';
 import type { RegulatoryUpdate } from '../types';
 import { Select } from '../components/ui/Input';
@@ -84,11 +84,11 @@ export const RegulatoryPage = () => {
         </div>
       ) : updates.length === 0 ? (
         <div className="card flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-16 h-16 bg-indigo-50 dark:bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-4">
-            <BookOpen size={28} className="text-indigo-400" />
+          <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--primary-subtle)' }}>
+            <BookOpen size={28} style={{ color: 'var(--primary-text)' }} />
           </div>
-          <p className="text-base font-semibold text-gray-700 dark:text-slate-300">No regulatory updates found</p>
-          <p className="text-sm text-gray-400 dark:text-slate-500 mt-1">Try adjusting your filters</p>
+          <p className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>No regulatory updates found</p>
+          <p className="text-sm mt-1" style={{ color: 'var(--text-tertiary)' }}>Try adjusting your filters</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -110,18 +110,14 @@ export const RegulatoryPage = () => {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100 mb-1.5 leading-snug">{update.title}</h3>
-                  <p className="text-sm text-gray-500 dark:text-slate-400 line-clamp-2 leading-relaxed">{update.summary}</p>
+                  <h3 className="text-sm font-bold mb-1.5 leading-snug" style={{ color: 'var(--text-primary)' }}>{update.title}</h3>
+                  <p className="text-sm line-clamp-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{update.summary}</p>
                   <div className="flex items-center gap-3 mt-3">
-                    {update.source && (
-                      <span className="text-xs text-gray-400 dark:text-slate-500">Source: {update.source}</span>
-                    )}
-                    <span className="text-xs text-gray-400 dark:text-slate-500">
-                      {format(new Date(update.createdAt), 'dd MMM yyyy')}
-                    </span>
+                    {update.source && <span className="text-xs" style={{ color: 'var(--text-tertiary)' }}>Source: {update.source}</span>}
+                    <span className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{format(new Date(update.createdAt), 'dd MMM yyyy')}</span>
                   </div>
                 </div>
-                <ExternalLink size={15} className="text-gray-400 flex-shrink-0 mt-1" />
+                <ExternalLink size={15} style={{ color: 'var(--text-tertiary)' }} className="flex-shrink-0 mt-1" />
               </div>
             </div>
           ))}
@@ -142,37 +138,39 @@ export const RegulatoryPage = () => {
               <Badge variant={categoryColors[selected.category] || 'default'} className="capitalize">{selected.category}</Badge>
               <Badge variant="default" className="capitalize">{selected.sector}</Badge>
             </div>
-            <h3 className="text-base font-bold text-gray-900 dark:text-slate-100 leading-snug">{selected.title}</h3>
-            <p className="text-sm text-gray-600 dark:text-slate-400 leading-relaxed">{selected.summary}</p>
+            <h3 className="text-base font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>{selected.title}</h3>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{selected.summary}</p>
             {selected.content && (
-              <div className="p-4 bg-gray-50 dark:bg-slate-800/60 rounded-xl">
-                <p className="text-sm text-gray-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">{selected.content}</p>
+              <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+                <p className="text-sm whitespace-pre-wrap leading-relaxed" style={{ color: 'var(--text-primary)' }}>{selected.content}</p>
               </div>
             )}
             <div className="grid grid-cols-2 gap-3">
               {selected.source && (
-                <div className="p-3 bg-gray-50 dark:bg-slate-800/60 rounded-xl">
-                  <p className="text-xs text-gray-400 dark:text-slate-500 mb-1">Source</p>
-                  <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">{selected.source}</p>
+                <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+                  <p className="text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Source</p>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{selected.source}</p>
                 </div>
               )}
               {selected.effectiveDate && (
-                <div className="p-3 bg-gray-50 dark:bg-slate-800/60 rounded-xl">
-                  <p className="text-xs text-gray-400 dark:text-slate-500 mb-1">Effective Date</p>
-                  <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">{format(new Date(selected.effectiveDate), 'dd MMM yyyy')}</p>
+                <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+                  <p className="text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Effective Date</p>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{format(new Date(selected.effectiveDate), 'dd MMM yyyy')}</p>
                 </div>
               )}
             </div>
             {selected.sourceUrl && (
               <a href={selected.sourceUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+                style={{ color: 'var(--primary-text)' }}>
                 <ExternalLink size={14} /> View official source
               </a>
             )}
             {selected.tags && selected.tags.length > 0 && (
               <div className="flex gap-2 flex-wrap">
                 {selected.tags.map(tag => (
-                  <span key={tag} className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-slate-400">
+                  <span key={tag} className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full"
+                    style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}>
                     <Tag size={9} /> {tag}
                   </span>
                 ))}

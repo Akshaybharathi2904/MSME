@@ -33,7 +33,7 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-gray-50 dark:bg-[#0a0a14]">
+    <div className="min-h-screen flex" style={{ backgroundColor: 'var(--bg)' }}>
       {/* Left panel - branding */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 relative overflow-hidden flex-col justify-between p-12">
         {/* Background decoration */}
@@ -84,18 +84,18 @@ export const LoginPage = () => {
         <div className="w-full max-w-md animate-fade-in-up">
           {/* Mobile logo */}
           <div className="flex items-center gap-3 mb-8 lg:hidden">
-            <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
-              <Shield size={18} className="text-white" />
+            <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg" style={{ boxShadow: '0 4px 12px rgba(99,102,241,0.35)' }}>
+              <Shield size={18} style={{ color: '#fff' }} />
             </div>
             <div>
-              <p className="font-bold text-gray-900 dark:text-slate-100">ComplianceHub</p>
-              <p className="text-xs text-gray-500 dark:text-slate-400">MSME Platform</p>
+              <p className="font-bold" style={{ color: 'var(--text-primary)' }}>ComplianceHub</p>
+              <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>MSME Platform</p>
             </div>
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100">Welcome back</h2>
-            <p className="text-gray-500 dark:text-slate-400 mt-1 text-sm">Sign in to your account to continue</p>
+            <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>Welcome back</h2>
+            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>Sign in to your account to continue</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -159,11 +159,9 @@ export const LoginPage = () => {
             <p className="text-xs text-indigo-600 dark:text-indigo-300">Admin: admin@msme.com / Admin@123</p>
           </div>
 
-          <p className="text-center text-sm text-gray-500 dark:text-slate-400 mt-6">
+          <p className="text-center text-sm mt-6" style={{ color: 'var(--text-secondary)' }}>
             Don't have an account?{' '}
-            <Link to="/register" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
-              Create account
-            </Link>
+            <Link to="/register" className="font-semibold hover:underline" style={{ color: 'var(--primary-text)' }}>Create account</Link>
           </p>
         </div>
       </div>

@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Users, Shield, BarChart3, Bell, Trash2, Edit2, Plus,
-  CheckCircle, XCircle, Search, TrendingUp, FileText, BookOpen
+  CheckCircle, XCircle, Search, FileText
 } from 'lucide-react';
 import { adminService } from '../services';
 import type { User, ComplianceRule } from '../types';
 import { Button } from '../components/ui/Button';
-import { Input, Select, Textarea } from '../components/ui/Input';
+import { Input, Select } from '../components/ui/Input';
 import { Modal } from '../components/ui/Modal';
 import { Badge } from '../components/ui/Badge';
 import { Pagination } from '../components/ui/Pagination';
@@ -42,34 +42,34 @@ export const AdminPage = () => {
   });
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    if (tab === 'analytics') fetchAnalytics();
-    else if (tab === 'users') fetchUsers();
-    else if (tab === 'rules') fetchRules();
-  }, [tab, userPage, userSearch]);
-
-  const fetchAnalytics = async () => {
+  const fetchAnalytics = useCallback(async () => {
     setLoading(true);
     try { const { data } = await adminService.getAnalytics(); setAnalytics(data.analytics); }
     catch { toast.error('Failed to load analytics'); }
     finally { setLoading(false); }
-  };
+  }, []);
 
-  const fetchUsers = async () => {
+  const fetchUsers = useCallback(async () => {
     setLoading(true);
     try {
       const { data } = await adminService.getUsers({ page: userPage, limit: 10, search: userSearch });
       setUsers(data.users); setUserTotal(data.total); setUserPages(data.pages);
     } catch { toast.error('Failed to load users'); }
     finally { setLoading(false); }
-  };
+  }, [userPage, userSearch]);
 
-  const fetchRules = async () => {
+  const fetchRules = useCallback(async () => {
     setLoading(true);
     try { const { data } = await adminService.getRules(); setRules(data.rules); }
     catch { toast.error('Failed to load rules'); }
     finally { setLoading(false); }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (tab === 'analytics') fetchAnalytics();
+    else if (tab === 'users') fetchUsers();
+    else if (tab === 'rules') fetchRules();
+  }, [tab, fetchAnalytics, fetchUsers, fetchRules]);
 
   const toggleUserStatus = async (user: User) => {
     try {

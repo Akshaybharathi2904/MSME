@@ -59,6 +59,7 @@ const EMPTY_FORM = {
   numberOfEmployees: '', msmeCategory: '', udyamNumber: '', cinNumber: '',
   yearOfEstablishment: '', businessEmail: '', city: '',
   pincode: '', country: 'India', natureOfBusiness: '', businessDescription: '',
+  logoUrl: '',
 };
 
 const steps = [
@@ -73,7 +74,6 @@ export const BusinessProfilePage = () => {
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [form, setForm] = useState(EMPTY_FORM);
-  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -105,6 +105,7 @@ export const BusinessProfilePage = () => {
           country: p.country || 'India',
           natureOfBusiness: p.natureOfBusiness || '',
           businessDescription: p.businessDescription || '',
+          logoUrl: p.logoUrl || '',
         });
         if (p.logoUrl) setLogoPreview(p.logoUrl);
       }
@@ -121,8 +122,14 @@ export const BusinessProfilePage = () => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) { toast.error('Logo must be under 2MB'); return; }
-    setLogoFile(file);
-    setLogoPreview(URL.createObjectURL(file));
+    
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result as string;
+      setLogoPreview(base64String);
+      setForm(p => ({ ...p, logoUrl: base64String }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const validate = (step: number): boolean => {
@@ -302,7 +309,7 @@ export const BusinessProfilePage = () => {
                         <input type="file" className="hidden" accept="image/*" onChange={handleLogoChange} />
                       </label>
                       {logoPreview && (
-                        <button type="button" onClick={() => { setLogoFile(null); setLogoPreview(''); }}
+                        <button type="button" onClick={() => { setLogoPreview(''); setForm(p => ({ ...p, logoUrl: '' })); }}
                           className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-500 transition-colors">
                           <X size={14} />
                         </button>

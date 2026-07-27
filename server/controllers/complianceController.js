@@ -1,4 +1,5 @@
 const UserCompliance = require('../models/UserCompliance');
+const { autoMarkOverdue } = require('../utils/complianceHelper');
 
 exports.getCompliances = async (req, res, next) => {
   try {
@@ -96,7 +97,11 @@ exports.updateCompliance = async (req, res, next) => {
       update.completedDate = null;
     }
 
-    const updated = await UserCompliance.findByIdAndUpdate(req.params.id, update, { new: true });
+    const updated = await UserCompliance.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id },
+      update,
+      { new: true, runValidators: true }
+    );
     res.json({ success: true, compliance: updated });
   } catch (error) {
     next(error);
@@ -126,15 +131,4 @@ exports.getCompliance = async (req, res, next) => {
   }
 };
 
-// ─── Auto-mark overdue ────────────────────────────────────────────────────────
-// Finds all pending/in_progress compliances with a past dueDate and marks them overdue
-async function autoMarkOverdue(userId) {
-  await UserCompliance.updateMany(
-    {
-      user: userId,
-      status: { $in: ['pending', 'in_progress'] },
-      dueDate: { $lt: new Date() },
-    },
-    { $set: { status: 'overdue' } }
-  );
-}
+
